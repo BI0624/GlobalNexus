@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>全球治理知识图谱 | 科技感 · 可视化</title>
+    <script src="js/echarts.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page-styles.css">
+</head>
+
+<body>
+    <!-- ========== 登录页面（全屏左右布局） ========== -->
+    <div id="loginPage" class="login-container">
+        <!-- 左侧大图区域 -->
+        <div class="login-left">
+            <div class="login-left-content">
+                <div class="login-left-icon">🌐</div>
+                <h2>全球治理知识图谱</h2>
+                <p>以多边合作完善全球治理<br>从中国主张走向世界行动</p>
+            </div>
+        </div>
+
+        <!-- 右侧表单区域 -->
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">🔐</div>
+                    <h1>欢迎登录</h1>
+                    <p>Welcome to Global Governance</p>
+                </div>
+                <div class="login-form">
+                    <div class="input-group">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="loginUsername" placeholder="用户名">
+                    </div>
+                    <div class="input-group">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="loginPassword" placeholder="密码">
+                    </div>
+                    <button id="loginBtn" class="login-btn">登 录</button>
+                </div>
+                <div class="login-footer">
+                    <span>👤 用户账号：user / 123456</span>
+                    <span>🔑 管理员：admin / jnzy123456</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 主内容区域（登录后显示） ========== -->
+    <div id="mainApp" style="display: none;">
+        <!-- 顶部导航栏 -->
+        <div class="top-navbar">
+            <div class="navbar-logo">
+                <div class="logo-icon">🌐</div>
+                <div class="logo-info">
+                    <span class="logo-title">全球治理知识图谱</span>
+                    <span class="logo-sub">Global Governance Knowledge Graph</span>
+                </div>
+            </div>
+
+            <div class="navbar-menu">
+                <div class="menu-item active" data-page="knowledge">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">知识图谱</span>
+                </div>
+                <div class="menu-item" data-page="timeline">
+                    <span class="menu-icon">📅</span>
+                    <span class="menu-text">发展历程</span>
+                </div>
+                <div class="menu-item" data-page="security">
+                    <span class="menu-icon">🛡️</span>
+                    <span class="menu-text">三安全知识库</span>
+                </div>
+                <div class="menu-item" data-page="mechanism">
+                    <span class="menu-icon">🤝</span>
+                    <span class="menu-text">多边合作机制</span>
+                </div>
+                <div class="menu-item" data-page="regional">
+                    <span class="menu-icon">🌍</span>
+                    <span class="menu-text">区域合作平台</span>
+                </div>
+                <div class="menu-item" data-page="achievement">
+                    <span class="menu-icon">🏆</span>
+                    <span class="menu-text">全球治理成果</span>
+                </div>
+            </div>
+
+            <!-- 右侧操作区域 -->
+            <div class="navbar-actions">
+                <div class="search-area">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="搜索数据（支持名称、标签、来源）">
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                </div>
+                <!-- 管理员编辑按钮区域 -->
+                <div id="adminEditBtn" class="admin-edit-btn" style="display: none;">
+                    <span>✏️ 编辑模式</span>
+                    <div class="edit-dropdown" id="editDropdown">
+                        <div class="dropdown-item" data-edit="node">📌 编辑节点内容</div>
+                        <div class="dropdown-item" data-edit="timeline">📅 编辑发展历程</div>
+                        <div class="dropdown-item" data-edit="security">🛡️ 编辑三安全知识库</div>
+                        <div class="dropdown-item" data-edit="mechanism">🤝 编辑多边合作机制</div>
+                        <div class="dropdown-item" data-edit="regional">🌍 编辑区域合作平台</div>
+                        <div class="dropdown-item" data-edit="achievement">🏆 编辑治理成果</div>
+                        <div class="dropdown-item" data-edit="legend">🎨 编辑侧边栏图例</div>
+                        <div class="dropdown-item" data-edit="initiative">📜 编辑三大倡议</div>
+                    </div>
+                </div>
+                <!-- 退出登录按钮 -->
+                <div class="logout-btn" id="logoutBtn">
+                    <span>🚪 退出</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-container">
+            <div class="dashboard">
+                <div class="chart-container">
+                    <div id="mindmap"></div>
+                </div>
+
+                <!-- 左侧边栏 -->
+                <div id="sidebar" class="sidebar">
+                    <h3>🌐 全球治理<br><span style="font-size:0.7rem; color:#88aaff;">KNOWLEDGE GRAPH</span></h3>
+                    <div class="sidebar-section">
+                        <h4>📊 核心数据</h4>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">🌐</div>
+                                <div class="stat-number" id="statInitiatives">0</div>
+                                <div class="stat-label">全球倡议</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🤝</div>
+                                <div class="stat-number" id="statMechanisms">0</div>
+                                <div class="stat-label">合作机制</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📌</div>
+                                <div class="stat-number" id="statProjects">0</div>
+                                <div class="stat-label">行动成果</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h4>🎨 图例</h4>
+                        <div class="legend-list">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ffd700; box-shadow:0 0 4px #ffd700;"></div>
+                                <span>人类命运共同体</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#f97316; box-shadow:0 0 4px #f97316;"></div>
+                                <span>中国多边合作实践</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#3b82f6; box-shadow:0 0 4px #3b82f6;"></div>
+                                <span>核心理念与治理原则</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#10b981; box-shadow:0 0 4px #10b981;"></div>
+                                <span>核心理论支撑</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#8b5cf6; box-shadow:0 0 4px #8b5cf6;"></div>
+                                <span>全球性多边机制依托</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ec4898; box-shadow:0 0 4px #ec4898;"></div>
+                                <span>实体落地载体</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#06b6d4; box-shadow:0 0 4px #06b6d4;"></div>
+                                <span>实践成果与全球价值</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h4>📜 三大倡议</h4>
+                        <div class="initiative-card" data-target="GDI">
+                            <div class="initiative-icon">📈</div>
+                            <div class="initiative-info"><span class="initiative-name">全球发展倡议</span><span
+                                    class="initiative-desc">发展优先 · 普惠包容</span></div>
+                        </div>
+                        <div class="initiative-card" data-target="GSI">
+                            <div class="initiative-icon">🛡️</div>
+                            <div class="initiative-info"><span class="initiative-name">全球安全倡议</span><span
+                                    class="initiative-desc">共同安全 · 持久和平</span></div>
+                        </div>
+                        <div class="initiative-card" data-target="GCI">
+                            <div class="initiative-icon">🎭</div>
+                            <div class="initiative-info"><span class="initiative-name">全球文明倡议</span><span
+                                    class="initiative-desc">文明互鉴 · 和合共生</span></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-footer">
+                        <span>⚡ 交互式知识图谱</span><br>
+                        <span>💡 点击节点探索详情</span>
+                    </div>
+                </div>
+                <div id="sidebarToggle" class="sidebar-toggle" title="收起/展开">◀</div>
+
+                <!-- 右侧抽屉 -->
+                <div id="drawer" class="drawer">
+                    <div class="drawer-header">
+                        <h2>📄 详细解读</h2><button class="close-drawer" id="closeDrawerBtn">✕</button>
+                    </div>
+                    <div id="drawerContent" class="drawer-content">
+                        <div style="text-align:center; padding:60px 20px;">
+                            <div style="font-size:3rem; opacity:0.5;">🔍</div>
+                            <p style="color:#88aacc;">点击图谱中的节点<br>查看详细内容</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hint">💡 点击节点查看详情 | 拖拽旋转/缩放图谱</div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/drawer.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pageManager.js"></script>
+    <script src="js/pages/timeline.js"></script>
+    <script src="js/pages/security.js"></script>
+    <script src="js/pages/mechanism.js"></script>
+    <script src="js/pages/regional.js"></script>
+    <script src="js/pages/achievement.js"></script>
+    <script src="js/editor.js"></script>
+</body>
+
+</html>
